@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIS 301 Chapter 5 Study Site</title>
+  <style>
+    :root{
+      --bg1:#fff9f3; --bg2:#f1ece3; --card:#ffffff; --ink:#1f2937; --muted:#667085;
+      --line:#e7ddcf; --accent:#b85c00; --accent-dark:#8f4300; --good:#166534;
+      --shadow:0 16px 36px rgba(184,92,0,.10); --radius:22px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:Inter,Arial,Helvetica,sans-serif; color:var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(184,92,0,.10), transparent 24%),
+        linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);
+      line-height:1.6;
+    }
+    .topbar{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(255,249,243,.90);border-bottom:1px solid rgba(184,92,0,.12)}
+    .nav{max-width:1180px;margin:0 auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .brand{font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-dark);font-size:.94rem}
+    .navlinks{display:flex;gap:10px;flex-wrap:wrap}
+    .navlinks a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:999px;background:#fff3e5;border:1px solid #f0ddc5;font-size:.93rem}
+    .shell{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
+    .hero{display:grid;grid-template-columns:1.18fr .82fr;gap:22px;margin-bottom:24px}
+    .hero-main,.hero-side,.panel,.question,.vocab-card,.source-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero-main{padding:34px;position:relative;overflow:hidden}
+    .hero-main:after{content:"";position:absolute;right:-26px;top:-28px;width:185px;height:185px;background:linear-gradient(135deg, rgba(184,92,0,.18), rgba(184,92,0,0));border-radius:34px;transform:rotate(18deg)}
+    .eyebrow{display:inline-block;margin-bottom:14px;padding:8px 12px;border-radius:999px;background:#fff0df;border:1px solid #f0d0aa;color:var(--accent-dark);font-size:.84rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+    h1{margin:0 0 12px;font-size:clamp(2rem,4vw,3.4rem);line-height:1.05;letter-spacing:-.03em}
+    .hero p{margin:0;color:#374151;max-width:64ch}
+    .pill-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .pill{background:#fff8f0;border:1px solid #efdfca;border-radius:999px;padding:8px 12px;font-size:.92rem;font-weight:600;color:#5b4633}
+    .hero-side{padding:24px;background:linear-gradient(180deg,#fff 0%,#fff8ef 100%)}
+    .hero-side h2{margin:0 0 10px;font-size:1.14rem}
+    .metric{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:14px 0;border-top:1px dashed #eadbc8}
+    .metric:first-of-type{border-top:none}
+    .metric-num{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:800}
+    .metric b{display:block}.metric span{font-size:.95rem;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin-bottom:24px}
+    .panel{padding:26px}
+    .panel h2{margin:0 0 6px;font-size:1.45rem}
+    .panel-intro{margin:0 0 18px;color:var(--muted)}
+    .quiz-list,.vocab-wrap,.tool-stack{display:grid;gap:18px}
+    .question{padding:22px;background:linear-gradient(180deg,#fff 0%,#fffaf5 100%)}
+    .q-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+    .q-badge{background:#fff0df;border:1px solid #f0d0aa;color:var(--accent-dark);padding:6px 10px;border-radius:999px;font-weight:800;font-size:.84rem}
+    .mini{font-size:.87rem;color:var(--muted)}
+    .scenario{background:#fffdfb;border-left:5px solid var(--accent);padding:14px 16px;border-radius:14px;margin:12px 0 14px}
+    .prompt{margin:0 0 12px;font-weight:800;font-size:1.02rem}
+    .options{display:grid;gap:10px;margin:14px 0}
+    .option{padding:12px 14px;border-radius:14px;border:1px solid #ead9cb;background:#fff}
+    .correct{margin-top:10px;color:var(--good);font-weight:800}
+    details{margin-top:12px;border:1px dashed #e6d2bf;border-radius:14px;background:#fff8f2;overflow:hidden}
+    summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:800;color:#9a4f10}
+    summary::-webkit-details-marker{display:none}
+    .explain{padding:0 14px 14px;color:#374151}
+    .vocab-card{padding:18px;background:linear-gradient(180deg,#fff 0%,#fffaf6 100%)}
+    .term{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:8px}
+    .term h3{margin:0;font-size:1.02rem}
+    .tag{white-space:nowrap;font-size:.78rem;padding:6px 9px;border-radius:999px;background:#fff0df;border:1px solid #f0d0aa;color:#9a4f10}
+    .vocab-card p{margin:8px 0 0;color:#374151}
+    .cite-mini{margin-top:10px;color:var(--muted);font-size:.88rem}
+    .toolbox{padding:16px;border-radius:18px;background:#fff8f0;border:1px solid #ecd8c1}
+    .toolbox h3{margin:0 0 8px;font-size:1rem}.toolbox p{margin:0;color:#475467;font-size:.95rem}
+    .source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .source-card{padding:18px}
+    .source-card h3{margin:0 0 8px;font-size:1rem}
+    .source-card p{margin:0 0 10px;color:#475467;font-size:.95rem}
+    .source-card a{color:var(--accent-dark);text-decoration:none;font-weight:700;word-break:break-word}
+    .source-type{display:inline-block;margin-bottom:8px;padding:5px 8px;border-radius:999px;font-size:.78rem;font-weight:800}
+    .slide{background:#fff0df;border:1px solid #f0d0aa;color:#9a4f10}
+    .web{background:#eefcf2;border:1px solid #cdeed7;color:#166534}
+    .footer-note{margin-top:14px;color:var(--muted);font-size:.92rem}
+    @media (max-width:980px){.hero,.grid,.source-grid{grid-template-columns:1fr}}
+    @media (max-width:620px){.shell{padding:18px 14px 40px}.nav{padding:12px 14px}.hero-main,.hero-side,.panel{padding:20px}.navlinks a{font-size:.86rem}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="nav"><div class="brand">MIS 301 · Chapter 5 · Study Site</div><div class="navlinks"><a href="#quiz">Quiz</a><a href="#vocab">Vocab</a><a href="#sources">Citations</a></div></div></div>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-main">
+        <div class="eyebrow">MIS 301 Chapter 5 Study Site</div>
+        <h1>Chapter 5: Zara and Supply Chain</h1>
+        <p>This page focuses on Zara’s supply chain model, vertical integration, RFID, just-in-time manufacturing, disintermediation, the bullwhip effect, supply chain management, and contract manufacturing tradeoffs. It includes a five-question scenario quiz, a vocabulary section, and a citation section.</p>
+        <div class="pill-row"><div class="pill">5 scenario-based questions</div><div class="pill">Specific vocab definitions</div><div class="pill">Slide + web citations</div><div class="pill">Chapter 5 only</div></div>
+      </div>
+      <aside class="hero-side">
+        <h2>What this page focuses on</h2>
+        <div class="metric"><div class="metric-num">1</div><div><b>Zara’s edge</b><span>How information systems support a faster, tighter, lower-risk operating model.</span></div></div>
+        <div class="metric"><div class="metric-num">2</div><div><b>Supply chain design</b><span>How vertical integration, logistics, and information sharing shape performance.</span></div></div>
+        <div class="metric"><div class="metric-num">3</div><div><b>Tradeoffs</b><span>Why outsourcing can lower costs but also create control, quality, and ethics risks.</span></div></div>
+      </aside>
+    </section>
+
+    <section class="grid">
+      <div class="panel" id="quiz">
+        <h2>Chapter 5 Quiz</h2>
+        <p class="panel-intro">Each question starts with a short scenario and asks for the best MIS explanation or decision.</p>
+        <div class="quiz-list">
+          <article class="question">
+            <div class="q-top"><div class="q-badge">Question 1</div><div class="mini">Application / analysis</div></div>
+            <div class="scenario">A clothing company notices that fashion trends change quickly, but its current system still designs seasonal collections months ahead and produces large volumes through outsourced factories. By the time products reach stores, many styles are already less appealing. Executives study Zara because Zara can move from idea to store much faster and seems to carry less inventory risk.</div>
+            <p class="prompt">Which choice BEST explains why Zara’s model is harder for rivals to match?</p>
+            <div class="options"><div class="option">A. Zara mainly wins because it spends far more than rivals on flashy new technology</div><div class="option">B. Zara’s technology supports a tightly coordinated business model instead of operating as tech for the sake of tech</div><div class="option">C. Zara mainly wins because it avoids data sharing across the organization</div><div class="option">D. Zara mainly wins because it depends entirely on seasonal clearance sales</div></div>
+            <div class="correct">Correct answer: B</div>
+            <details><summary>Explanation</summary><div class="explain">B is correct because the slides say Zara does not simply outspend rivals on technology. Instead, its information systems support its overall business model, including faster coordination, lower cycle time, and better inventory decisions. A is wrong because the chapter explicitly says Zara spends less than the fast-fashion industry average on technology. C is wrong because Zara depends on sharing data from the sales floor across the company. D is wrong because the chapter contrasts Zara’s sell-fast model with rivals that rely more on seasonal clearance.</div></details>
+          </article>
+
+          <article class="question">
+            <div class="q-top"><div class="q-badge">Question 2</div><div class="mini">Application / analysis</div></div>
+            <div class="scenario">A retailer wants more control over product changes, tagging, and rapid delivery from factories to stores. The firm is considering owning more steps in its supply chain instead of relying on many separate outside firms. Managers want the concept that best describes one company owning several layers of the supply chain.</div>
+            <p class="prompt">Which concept BEST fits this situation?</p>
+            <div class="options"><div class="option">A. Disintermediation</div><div class="option">B. Vertical integration</div><div class="option">C. Network effects</div><div class="option">D. Capital intensity</div></div>
+            <div class="correct">Correct answer: B</div>
+            <details><summary>Explanation</summary><div class="explain">B is correct because the slides define vertical integration as when a single firm owns several layers in its supply chain. Zara uses this to coordinate production, tagging, and logistics more tightly. A is wrong because disintermediation is specifically about cutting out middlemen such as distributors or retailers. C is wrong because network effects are about value rising with more users. D is wrong because capital intensity refers to high upfront cost, not ownership structure across supply chain stages.</div></details>
+          </article>
+
+          <article class="question">
+            <div class="q-top"><div class="q-badge">Question 3</div><div class="mini">Application / analysis</div></div>
+            <div class="scenario">A store manager sees that small fluctuations in shopper demand lead to bigger changes in orders further up the supply chain. Suppliers start overreacting, inventory swings grow larger, and the whole chain becomes less profitable even though end-customer demand was not especially erratic. The firm wants to reduce this problem by sharing more demand information across participants.</div>
+            <p class="prompt">Which supply chain problem is the manager describing?</p>
+            <div class="options"><div class="option">A. The bullwhip effect</div><div class="option">B. Switching costs</div><div class="option">C. Vertical integration</div><div class="option">D. Economies of scale</div></div>
+            <div class="correct">Correct answer: A</div>
+            <details><summary>Explanation</summary><div class="explain">A is correct because the slides define the bullwhip effect as increasing variability in order size and timing at each stage up the supply chain. The chapter also says it is not simply about erratic consumer demand and that sharing consumer-demand information can reduce it. B is wrong because switching costs concern changing vendors or systems. C is wrong because ownership structure is not the main issue here. D is wrong because the problem is volatility distortion, not average-cost advantage.</div></details>
+          </article>
+
+          <article class="question">
+            <div class="q-top"><div class="q-badge">Question 4</div><div class="mini">Analysis / evaluation</div></div>
+            <div class="scenario">A laptop manufacturer decides to sell directly to customers through its own site and ships products without using traditional distributors or retailers. The company believes this lets it simplify the channel and connect more directly with buyers. Managers want the term that best describes cutting out these middle layers.</div>
+            <p class="prompt">Which concept BEST describes this channel move?</p>
+            <div class="options"><div class="option">A. Just-in-time manufacturing</div><div class="option">B. Bullwhip reduction</div><div class="option">C. Disintermediation</div><div class="option">D. Backward compatibility</div></div>
+            <div class="correct">Correct answer: C</div>
+            <details><summary>Explanation</summary><div class="explain">C is correct because the slides define disintermediation as cutting out the middleman, such as when a manufacturer ships directly to the consumer. The chapter uses Dell as the example. A is wrong because just-in-time concerns inventory timing, not channel design. B is wrong because the scenario does not focus on demand distortion across the chain. D is wrong because backward compatibility is a technology concept, not a supply chain channel concept.</div></details>
+          </article>
+
+          <article class="question">
+            <div class="q-top"><div class="q-badge">Question 5</div><div class="mini">Application / evaluation</div></div>
+            <div class="scenario">An apparel brand is considering outsourcing production to third-party factories to lower costs. Executives know this could improve margins, but they also worry about poor working conditions, environmental abuse, brand damage, and legal risk if suppliers cut corners. The firm wants the recommendation that best matches the chapter’s view.</div>
+            <p class="prompt">Which recommendation is the BEST fit for this situation?</p>
+            <div class="options"><div class="option">A. Outsource freely, because contract manufacturing removes all responsibility from the brand</div><div class="option">B. Use contract manufacturing carefully, with oversight and service-level expectations because low cost comes with ethical and brand risks</div><div class="option">C. Avoid all third-party production because outsourcing never reduces costs</div><div class="option">D. Focus only on price because supply chain ethics rarely affect sales or recruiting</div></div>
+            <div class="correct">Correct answer: B</div>
+            <details><summary>Explanation</summary><div class="explain">B is correct because the slides say contract manufacturing can lower costs and increase profits, but it also creates risks like sweatshop labor, poor conditions, environmental abuse, legal action, and brand damage. The chapter mentions service-level agreements as one way firms try to manage responsibility. A is wrong because outsourcing does not remove reputational and legal consequences. C is wrong because the chapter clearly lists cost advantages. D is wrong because the slides explicitly mention reduced sales and lower appeal among prospective employees.</div></details>
+          </article>
+        </div>
+      </div>
+
+      <aside class="panel" id="vocab">
+        <h2>Vocabulary for Chapter 5</h2>
+        <div class="vocab-wrap">
+          <div class="vocab-card"><div class="term"><h3>Supply Chain Management (SCM)</h3><span class="tag">Core idea</span></div><p>Supply chain management is the structuring and coordination of relationships and activities across firms to deliver value in an information- and technology-intensive global environment. In this chapter, the key point is that information sharing and coordination are as important as physical production and shipping.</p><div class="cite-mini">Citations: [S1], [W1]</div></div>
+          <div class="vocab-card"><div class="term"><h3>Vertical Integration</h3><span class="tag">Ownership structure</span></div><p>Vertical integration means one firm owns several layers in its supply chain. Zara uses it to coordinate production, tagging, and logistics more tightly than rivals that outsource many more steps.</p><div class="cite-mini">Citations: [S2], [S3]</div></div>
+          <div class="vocab-card"><div class="term"><h3>RFID</h3><span class="tag">Tracking tech</span></div><p>RFID, or radio frequency identification, uses tags to identify and track items wirelessly. In the Zara case, RFID supports faster and more accurate inventory counts and helps staff manage store stock with less labor.</p><div class="cite-mini">Citations: [S4], [W2]</div></div>
+          <div class="vocab-card"><div class="term"><h3>Just-in-Time Manufacturing</h3><span class="tag">Timing logic</span></div><p>Just-in-time manufacturing aims to have materials or goods arrive as close as possible to when they are needed. In the chapter, it matters because Zara reduces inventory risk by moving quickly instead of holding large stocks for long periods.</p><div class="cite-mini">Citations: [S3], [W3]</div></div>
+          <div class="vocab-card"><div class="term"><h3>Disintermediation</h3><span class="tag">Channel change</span></div><p>Disintermediation means cutting out middle layers like distributors or retailers so manufacturers can sell more directly. The chapter uses Dell as the example of a supply chain that omits certain intermediaries.</p><div class="cite-mini">Citations: [S5], [S6]</div></div>
+          <div class="vocab-card"><div class="term"><h3>Bullwhip Effect</h3><span class="tag">Supply chain risk</span></div><p>The bullwhip effect is when variability in order size and timing becomes larger at each stage up the supply chain. The chapter stresses that this is a natural multistage dynamic, not simply a sign of erratic consumer demand.</p><div class="cite-mini">Citations: [S7], [S8], [W4]</div></div>
+          <div class="vocab-card"><div class="term"><h3>Contract Manufacturing</h3><span class="tag">Outsourcing</span></div><p>Contract manufacturing means outsourcing production to third-party firms that the brand does not own and whose workers it does not directly employ. It can lower costs, but it may also create labor, environmental, legal, and reputational risks.</p><div class="cite-mini">Citations: [S9], [S10]</div></div>
+          <div class="vocab-card"><div class="term"><h3>Service Level Agreement (SLA)</h3><span class="tag">Risk control</span></div><p>A service level agreement sets performance expectations and responsibilities with a third party. In this chapter, it appears as one way firms try to manage outsourcing risk, though it does not eliminate all accountability.</p><div class="cite-mini">Citation: [S9]</div></div>
+        </div>
+
+        <div class="tool-stack" style="margin-top:18px;">
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel" id="sources">
+      <h2>Citations / Sources</h2>
+      <p class="panel-intro">These source cards show whether each item came from your Chapter 5 slides or from outside web references.</p>
+      <div class="source-grid">
+        <div class="source-card"><div class="source-type slide">Class slide source</div><h3>[S1] Supply chain management definition</h3><p>Used for the definition of SCM as coordination of relationships and activities across firms in an information- and technology-intensive environment.</p><a href="#">Source: 07 - Zara.pdf</a></div>
+        <div class="source-card"><div class="source-type slide">Class slide source</div><h3>[S2] Zara vs. Gap business model</h3><p>Used for contrasts in design cadence, manufacturing control, distribution coordination, and inventory strategy.</p><a href="#">Source: 07 - Zara.pdf</a></div>
+        <div class="source-card"><div class="source-type slide">Class slide source</div><h3>[S3] Manufacturing and logistics</h3><p>Used for Zara’s fifteen-day concept-to-store cycle, vertical integration, just-in-time manufacturing, and finely tuned logistics.</p><a href="#">Source: 07 - Zara.pdf</a></div>
+        <div class="source-card"><div class="source-type slide">Class slide source</div><h3>[S4] Zara’s information systems</h3><p>Used for PDAs/iPads, RFID tags, shared sales-floor data, unique processes, and the people side of Zara’s model.</p><a href="#">Source: 07 - Zara.pdf</a></div>
+        <div class="source-card"><div class="source-type slide">Class slide source</div><h3>[S5] Disintermediation slides</h3><p>Used for the “cut out the middle man” concept and the Dell example of selling directly to customers.</p><a href="#">Source: 07 - Zara.pdf</a></div>
+        <div class="source-card"><div class="source-type slide">Class slide source</div><h3>[S6] Value of distributors and retailers</h3><p>Used for the idea that intermediaries can still provide value through convenience, speed, shopping experience, and channel reach.</p><a href="#">Source: 07 - Zara.pdf</a></div>
+        <div class="source-card"><div class="source-type slide">Class slide source</div><h3>[S7] Bullwhip effect definition</h3><p>Used for the definition that order variability increases at each stage up the supply chain and reduces profitability.</p><a href="#">Source: 07 - Zara.pdf</a></div>
+        <div class="source-card"><div class="source-type slide">Class slide source</div><h3>[S8] Stop the bullwhip effect</h3><p>Used for the recommendation that participants share consumer-demand information through interorganizational information systems.</p><a href="#">Source: 07 - Zara.pdf</a></div>
+        <div class="source-card"><div class="source-type slide">Class slide source</div><h3>[S9] Contract manufacturing</h3><p>Used for the advantages, disadvantages, and service-level-agreement discussion around outsourcing production.</p><a href="#">Source: 07 - Zara.pdf</a></div>
+        <div class="source-card"><div class="source-type slide">Class slide source</div><h3>[S10] Tech for good: Fair Factories Clearinghouse</h3><p>Used for how information sharing can help firms monitor contract manufacturers and flag misdeeds.</p><a href="#">Source: 07 - Zara.pdf</a></div>
+
+        <div class="source-card"><div class="source-type web">Outside web source</div><h3>[W1] IBM: What is supply chain management?</h3><p>Supports the broader idea that SCM coordinates the full production flow from sourcing materials to delivering finished goods.</p><a href="https://www.ibm.com/think/topics/supply-chain-management" target="_blank" rel="noopener noreferrer">IBM supply chain management overview</a></div>
+        <div class="source-card"><div class="source-type web">Outside web source</div><h3>[W2] Investopedia: RFID</h3><p>Supports the explanation that RFID uses radio waves to identify and track tagged objects and is widely used in supply chains and retail.</p><a href="https://www.investopedia.com/terms/r/radio-frequency-identification-rfid.asp" target="_blank" rel="noopener noreferrer">Investopedia RFID overview</a></div>
+        <div class="source-card"><div class="source-type web">Outside web source</div><h3>[W3] NetSuite: Just-in-time inventory</h3><p>Supports the idea that JIT aims to have goods arrive close to when they are needed while minimizing inventory on hand.</p><a href="https://www.netsuite.com/portal/resource/articles/inventory-management/just-in-time-inventory.shtml" target="_blank" rel="noopener noreferrer">NetSuite JIT inventory overview</a></div>
+        <div class="source-card"><div class="source-type web">Outside web source</div><h3>[W4] Investopedia: Bullwhip effect</h3><p>Supports the explanation that small changes in consumer demand can become amplified upstream through the supply chain.</p><a href="https://www.investopedia.com/bullwhip-effect-definition-5499228" target="_blank" rel="noopener noreferrer">Investopedia bullwhip effect overview</a></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
